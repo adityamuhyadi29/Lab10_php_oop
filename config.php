@@ -6,3 +6,4 @@ $config = [
 "db_name" => "latihan_oop"
 ];
 ?>
+
