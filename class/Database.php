@@ -1,3 +1,4 @@
+```php
 <?php
 
 class Database
@@ -23,42 +24,61 @@ class Database
         $this->conn->set_charset("utf8mb4");
     }
 
-    public function query($sql)
-    {
-        return $this->conn->query($sql);
-    }
-
+    // Membaca seluruh data user
     public function getAllUsers()
     {
         $result = $this->conn->query(
             "SELECT id, nama, email FROM users"
         );
 
+        if (!$result) {
+            return false;
+        }
+
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
+    // Menambahkan data user
     public function insertUser($nama, $email)
     {
         $stmt = $this->conn->prepare(
             "INSERT INTO users (nama, email) VALUES (?, ?)"
         );
 
+        if (!$stmt) {
+            return false;
+        }
+
         $stmt->bind_param("ss", $nama, $email);
 
-        return $stmt->execute();
+        $hasil = $stmt->execute();
+
+        $stmt->close();
+
+        return $hasil;
     }
 
+    // Menghapus data user
     public function deleteUser($id)
     {
         $stmt = $this->conn->prepare(
             "DELETE FROM users WHERE id = ?"
         );
 
+        if (!$stmt) {
+            return false;
+        }
+
         $stmt->bind_param("i", $id);
 
-        return $stmt->execute();
+        $hasil = $stmt->execute();
+
+        $stmt->close();
+
+        return $hasil;
     }
 
+    // Menutup koneksi database
     public function close()
     {
         $this->conn->close();
@@ -66,3 +86,4 @@ class Database
 }
 
 ?>
+```
