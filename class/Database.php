@@ -1,4 +1,4 @@
-```php
+
 <?php
 
 class Database
@@ -86,4 +86,3 @@ class Database
 }
 
 ?>
-```
