@@ -26,15 +26,15 @@ $routeKey = $module . "/" . $page;
 
 // Daftar routing halaman
 $routes = [
-    "artikel/index"     => __DIR__ . "/module/artikel/index.php",
-    "artikel/tambah"    => __DIR__ . "/module/artikel/tambah.php",
-    "artikel/ubah"      => __DIR__ . "/module/artikel/ubah.php",
+    "artikel/index"   => __DIR__ . "/module/artikel/index.php",
+    "artikel/tambah"  => __DIR__ . "/module/artikel/tambah.php",
+    "artikel/ubah"    => __DIR__ . "/module/artikel/ubah.php",
 
-    "auth/register"     => __DIR__ . "/module/auth/register.php",
-    "auth/login"        => __DIR__ . "/module/auth/login.php",
-    "auth/logout"       => __DIR__ . "/module/auth/logout.php",
+    "auth/register"   => __DIR__ . "/module/auth/register.php",
+    "auth/login"      => __DIR__ . "/module/auth/login.php",
+    "auth/logout"     => __DIR__ . "/module/auth/logout.php",
 
-    "dashboard/index"   => __DIR__ . "/module/dashboard/index.php"
+    "dashboard/index" => __DIR__ . "/module/dashboard/index.php"
 ];
 
 // Daftar halaman yang membutuhkan login
@@ -59,7 +59,7 @@ if (isset($routes[$routeKey])) {
 
 } else {
 
-    // Menampilkan halaman 404 jika route tidak ditemukan
+    // Menampilkan halaman 404
     http_response_code(404);
 
     echo "<h2>404 - Modul atau halaman tidak ditemukan</h2>";
