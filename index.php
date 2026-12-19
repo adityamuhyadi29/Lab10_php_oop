@@ -7,7 +7,7 @@ session_start();
 // Memanggil class yang dibutuhkan
 require_once __DIR__ . "/class/Database.php";
 require_once __DIR__ . "/class/Form.php";
-require_once __DIR__ . "/class/Auth.php";
+require_once __DIR__ . '/module/artikel/auth/Auth.php';
 
 // Mengambil alamat halaman dari URL
 $path = $_SERVER["PATH_INFO"] ?? "/artikel/index";
