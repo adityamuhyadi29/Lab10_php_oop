@@ -41,3 +41,41 @@ async function loadArtikel() {
 }
 
 document.addEventListener("DOMContentLoaded", loadArtikel);
+
+const form = document.getElementById('form-artikel');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const payload = {
+        judul: document.getElementById('judul').value.trim(),
+        isi: document.getElementById('isi').value.trim()
+    };
+
+    const pesan = document.getElementById('pesan-api');
+    pesan.textContent = 'Mengirim data...';
+
+    try {
+        const response = await fetch('/Lab10Web/api/artikel.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || `HTTP ${response.status}`);
+        }
+
+        pesan.textContent = result.message;
+        form.reset();
+
+        await loadArtikel();
+
+    } catch (error) {
+        pesan.textContent = 'Gagal: ' + error.message;
+    }
+});
