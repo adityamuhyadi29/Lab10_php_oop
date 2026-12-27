@@ -21,3 +21,9 @@
     <textarea name="isi" required></textarea>
     <button type="submit">Simpan</button>
 </form>
+
+<h2>Daftar Artikel dari API</h2>
+<div id="daftar-artikel" aria-live="polite">
+Data akan dimuat...
+</div>
+<script src="/Lab10Web/assets/js/artikel-api.js" defer></script>
